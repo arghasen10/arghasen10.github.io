@@ -62,8 +62,8 @@ analytics:
 author:
   name             : "Argha Sen"
   avatar           : "argha_sen_profile.jpg"
-  bio              : "Postdoc at EEMCS, TU Delft"
-  # location         : <a href="https://cse.iitkgp.ac.in/resgrp/ubinet/">UbiNet, IIT KGP</a>
+  bio              : "Postdoctoral Researcher, Netwroked Systems, TU Delft"
+  location         : "2.E.100, 28 Information, TU Delft" 
   googlescholar    : "https://scholar.google.com/citations?user=QF2toEoAAAAJ&hl=en"
   github           : "arghasen10"
   google_plus      :
@@ -82,6 +82,7 @@ author:
   xing             :
   youtube          :
   wikipedia        :
+  email            : "a.sen@tudelft.nl"
 
 
 publication_category:
