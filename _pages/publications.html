@@ -50,7 +50,7 @@ author_profile: true
 
 <script>
   (function () {
-    // Type filter tabs (shown only when JS runs; without JS every entry stays visible)
+    /* Type filter tabs (shown only when JS runs; without JS every entry stays visible) */
     var bar = document.querySelector('.pubs__filters');
     var pubs = [].slice.call(document.querySelectorAll('article.pub'));
     var sections = [].slice.call(document.querySelectorAll('.pubs__year'));
@@ -89,7 +89,7 @@ author_profile: true
         var code = btn.parentNode.querySelector('code');
         var label = btn.querySelector('span');
         var done = function (msg) { label.textContent = msg; setTimeout(function () { label.textContent = 'Copy'; }, 1600); };
-        // Fallback: select the entry (so Ctrl/Cmd+C works even if copying is blocked) and try execCommand.
+        /* Fallback: select the entry (so Ctrl/Cmd+C works even if copying is blocked) and try execCommand. */
         var selectAndCopy = function () {
           var range = document.createRange();
           range.selectNodeContents(code);

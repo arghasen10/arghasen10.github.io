@@ -8,17 +8,11 @@ redirect_from:
   - /about.html
 ---
 
-I am currently working as a Postdoctoral Researcher in the [Networked Systems Group](https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/software-technology/networked-systems) at TU Delft. Prior to joining TU Delft, I was an Institute Postdoctoral Fellow in the Department of [Computer Science and Engineering](http://cse.iitkgp.ac.in/) at IIT Kharagpur, where I completed my Ph.D. as a member of the [Ubiquitous Networked Systems Group (UbiNet)](https://ubinet-iitkgp.github.io/ubinet/).
+I am currently a Postdoctoral Researcher in the [Networked Systems Group](https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/software-technology/networked-systems) at TU Delft. Previously, I was an Institute Postdoctoral Fellow in the [CSE](http://cse.iitkgp.ac.in/) department at IIT Kharagpur, where I completed my Ph.D. as a member of the [Ubiquitous Networked Systems Lab (UbiNet)](https://ubinet-iitkgp.github.io/ubinet/).
 
-I began exploring millimeter-wave (mmWave) sensing during my Ph.D. and was among the early researchers to introduce and pursue this research direction in Indian academia. My doctoral research has resulted in several publications at leading systems and networking venues, including ACM/IEEE IPSN, ACM SenSys, IEEE PerCom, and ACM Transactions on the Internet of Things (TIOT), with first-author contributions. It is particularly gratifying to see mmWave sensing grow into an active research area, with several current members of UbiNet and researchers across other academic groups now exploring and advancing this exciting direction.
+During my Ph.D., I was among the early researchers in Indian academia to explore and advance millimeter-wave (mmWave) sensing. My doctoral research has resulted in several first-author publications at leading systems and networking venues, including ACM/IEEE IPSN, ACM SenSys, IEEE PerCom, ACM IMWUT, ACM TIOT. It is encouraging to see mmWave sensing growing into an active research area, with researchers across UbiNet and other academic groups contributing to its development. My broader research interests lie in Pervasive and Ubiquitous technologies over mobile devices and the Internet of Things (IoT).
 
-My broader research interests lie in millimeter-wave sensing, mobile computing, and the Internet of Things (IoT).
-
-I had the privilege of working as a Research Intern at Nokia Bell Labs, Cambridge, UK, from June 2025 - Aug 2025, within the Device Forms team led by [Alessandro Montanari](https://alessandro-montanari.github.io/). During this period, I engaged in research at the intersection of medical and wearable technologies.
-
-<!-- I was also fortunate to participate in a month-long research exchange at the University of Bremen, Germany, in December 2024, under the DST-DAAD joint project supervised by [Prof. Rolf Drechsler](https://www.rolfdrechsler.de/). -->
-
-Earlier, I had the opportunity to serve as a Visiting Postgraduate Research Student at the School of Computing and Information Systems, Singapore Management University (SMU), from August 2023 to February 2024. There, I worked under the supervision of [Prof. Archan Misra](https://sites.google.com/view/archan-misra) and [Prof. Thivya Kandappu](https://faculty.smu.edu.sg/profile/thivya-kandappu-541).
+I have also had the opportunity to work as a Research Intern at Nokia Bell Labs, Cambridge, UK (June 2025 - Aug 2025), with the Device Forms team led by [Alessandro Montanari](https://alessandro-montanari.github.io/), and as a Research Assistant at Singapore Management University (SMU) (Aug 2023 - Feb 2024), under the supervision of [Prof. Archan Misra](https://sites.google.com/view/archan-misra) and [Prof. Thivya Kandappu](https://faculty.smu.edu.sg/profile/thivya-kandappu-541).
 
 <!-- I joined Nokia Bell Labs, Cambridge, UK, as a research intern in the Device Forms team, led by [Alessandro Montanari](https://alessandro-montanari.github.io/). My work focused on the domain of medical wearable technologies, and the internship continued until the end of August 2025.
 
