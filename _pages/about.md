@@ -8,7 +8,11 @@ redirect_from:
   - /about.html
 ---
 
-I have joined TU Delft as a Postdoctoral Researcher in the [Networked Systems Group](https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/software-technology/networked-systems). Prior to this position, I was working as an Institute Postdoctoral Fellow in the Department of [Computer Science and Engineering](http://cse.iitkgp.ac.in/) at IIT Kharagpur. I completed my Ph.D. from the Ubiquitous Networked Systems Group, [UbiNet](https://ubinet-iitkgp.github.io/ubinet/). My research interests lie broadly in the fields of millimeter-wave sensing, mobile computing, IoT.
+I am currently working as a Postdoctoral Researcher in the [Networked Systems Group](https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/software-technology/networked-systems) at TU Delft. Prior to joining TU Delft, I was an Institute Postdoctoral Fellow in the Department of [Computer Science and Engineering](http://cse.iitkgp.ac.in/) at IIT Kharagpur, where I completed my Ph.D. as a member of the [Ubiquitous Networked Systems Group (UbiNet)](https://ubinet-iitkgp.github.io/ubinet/).
+
+I began exploring millimeter-wave (mmWave) sensing during my Ph.D. and was among the early researchers to introduce and pursue this research direction in Indian academia. My doctoral research has resulted in several publications at leading systems and networking venues, including ACM/IEEE IPSN, ACM SenSys, IEEE PerCom, and ACM Transactions on the Internet of Things (TIOT), with first-author contributions. It is particularly gratifying to see mmWave sensing grow into an active research area, with several current members of UbiNet and researchers across other academic groups now exploring and advancing this exciting direction.
+
+My broader research interests lie in millimeter-wave sensing, mobile computing, and the Internet of Things (IoT).
 
 I had the privilege of working as a Research Intern at Nokia Bell Labs, Cambridge, UK, from June 2025 - Aug 2025, within the Device Forms team led by [Alessandro Montanari](https://alessandro-montanari.github.io/). During this period, I engaged in research at the intersection of medical and wearable technologies.
 
@@ -42,34 +46,17 @@ Education
 
 Professional Service
 ======
-<ol>
-    <li><p style="margin-bottom: 0.6em;">Tutorial Speaker on mmWave Sensing, <a href="https://percom.org/2025/tut_mmwave/">IEEE PerCom Tutorials</a> <span style="float: right;">May 2025</span></p></li>
-  <li><p style="margin-bottom: 0.6em;">Reviewer, <a href="https://www.sigmobile.org/mobisys/2025/artifact_evaluation_committee/">ACM MobiSys Artifacts 2025</a> <span style="float: right;">Jun 2025</span></p></li>
-  <li><p style="margin-bottom: 0.6em;">TPC Member, <a href="https://wellcomp2025.github.io/committee.html">WellComp 2025</a> — Workshop on Computing for Well-being, co-located with UbiComp/ISWC 2025 <span style="float: right;">Oct 2025</span></p></li>
-  <li><p style="margin-bottom: 0.6em;">TPC Member, Doctoral Symposium, <a href="https://cs3-lab.github.io/icdcn/submission/call-for-doctoral-symposium.html">ICDCN 2026</a> <span style="float: right;">Jan 2026</span></p></li> 
-  <li><p style="margin-bottom: 0.6em;">Reviewer, <a href="https://percom.org/2026/call-for-wip-papers/">IEEE PerCom Work-in-Progress (WIP) 2026</a> <span style="float: right;">Mar 2026</span></p></li> 
-  <li><p style="margin-bottom: 0.6em;">Reviewer, IEEE ICASSP 2026 <span style="float: right;">May 2026</span></p></li> <li><p style="margin-bottom: 0.6em;">TPC Member, <a href="https://netaisys.github.io/#program-committee">NetAISys 2026</a> — International Workshop on Networked AI Systems, co-located with ACM MobiSys 2026 <span style="float: right;">Jun 2026</span></p></li> 
-  <li><p style="margin-bottom: 0.6em;">TPC Member, <a href="https://wellcomp2026.github.io/committee.html">WellComp 2026</a> — Workshop on Computing for Well-being, co-located with UbiComp/ISWC 2026 <span style="float: right;">Oct 2026</span></p></li> 
-  <li><p style="margin-bottom: 0.6em;">Reviewer, ACM Transactions on Internet of Things (TIoT) <span style="float: right;">Nov 2026</span></p></li>
-  <li><p style="margin-bottom: 0.6em;">TPC Member, <a href="https://ieee-msn.org/2026/tpc.php">IEEE MSN 2026</a> — International Conference on Mobility, Sensing and Networking <span style="float: right;">Dec 2026</span></p></li> 
-  <li><p style="margin-bottom: 0.6em;"> Workshop Chair, <a href="https://sites.google.com/view/society-2027">SoCIeTY, ICDCN 2027</a> — 5th International Workshop on Societal Computing for the Internet of Things & You <span style="float: right;">Jan 2027</span></p></li>
-  <li><p style="margin-bottom: 0.6em;">Reviewer, <a href="https://comsnets.org/SysAI">SysAI 2027</a> — Workshop on Systems for the Future of AI/ML, co-located with COMSNETS 2027 <span style="float: right;">Jan 2027</span></p></li>
-  <li><p style="margin-bottom: 0.6em;">Reviewer, <a href="https://sites.google.com/view/spt-iot-2027/committee?authuser=0">SPT-IoT 2027</a> — International Workshop on Security, Privacy and Trust in the Internet of Things <span style="float: right;">March 2027</span></p></li> 
-  <li><p style="margin-bottom: 0.6em;">Reviewer, IEEE ICASSP 2027 <span style="float: right;">May 2027</span></p></li>
-</ol>
+- **Workshop Chair:** [SoCIeTY 2027](https://sites.google.com/view/society-2027) @ ICDCN
+- **TPC Member:** [IEEE MSN 2026](https://ieee-msn.org/2026/tpc.php), [NetAISys 2026](https://netaisys.github.io/#program-committee) @ MobiSys, WellComp [2025](https://wellcomp2025.github.io/committee.html), [2026](https://wellcomp2026.github.io/committee.html) @ UbiComp, [ICDCN 2026 Doctoral Symposium](https://cs3-lab.github.io/icdcn/submission/call-for-doctoral-symposium.html)
+- **Reviewer:** ACM TIoT, IEEE ICASSP 2026, 2027, [SysAI 2027](https://comsnets.org/SysAI) @ COMSNETS, [SPT-IoT 2027](https://sites.google.com/view/spt-iot-2027/committee?authuser=0), [IEEE PerCom WiP 2026](https://percom.org/2026/call-for-wip-papers/), [ACM MobiSys Artifacts 2025](https://www.sigmobile.org/mobisys/2025/artifact_evaluation_committee/)
+- **Tutorial Speaker:** mmWave Sensing, [IEEE PerCom 2025](https://percom.org/2025/tut_mmwave/)
 
 Achievements
 ======
-1. Selected to attend the Google DeepMind APAC Research Symposium 2026 (Student Symposium), Google Ananta campus, Bangalore.
-2. Recipient of COMSNETS Student Travel Grant for attending COMSNETS 2025.
-3. Recipient of ACM COMPASS Travel Grant for attending ACM COMPASS 2024.
-4. Recipient of ACM MobiSys Student Travel Grant for attending ACM MobiSys 2024.
-5. Recipient of ACM IARCS Travel Grant for attending IPSN 2024.
-6. Recipient of COMSNETS LRN Travel Grant for attending IEEE PerCom 2023.
-7. Recipient of ACM IARCS Travel Grant for attending IEEE PerCom 2023.
-8. Recipient of IEEE INFOCOM Travel Grant for attending IEEE INFOCOM 2021.
-9. Best Project Award at ITR Chandipur, DRDO, 2019. Project title: 3D Tracking and geolocalization of the target using Unmanned Aerial Vehicles.
-10. Secured Rank 1 in the entire district in Higher Secondary Examination, AISSCE (CBSE) 2016.
+- Selected for the Google DeepMind APAC Research Symposium 2026 (Student Symposium).
+- Travel grants: COMSNETS 2025, ACM COMPASS 2024, ACM MobiSys 2024, IPSN 2024 (ACM IARCS), IEEE PerCom 2023 (COMSNETS LRN, ACM IARCS), IEEE INFOCOM 2021.
+- Best Project Award, ITR Chandipur, DRDO (2019): 3D tracking and geolocalization of targets using UAVs.
+- District Rank 1, Higher Secondary Examination, AISSCE (CBSE) 2016.
 
 <!-- 7. Best Project Award at ITR Chandipur, DRDO Project title: 3D Tracking and geolocalization of the target using Unmanned Aerial Vehicles.
 8. 1st Position in Techmela, Annual science exhibition organized in AAROHAN 2019. Presented a complete working prototype AeT-Drone: Aerial Environment Sensing and Traffic Monitoring with Drone.

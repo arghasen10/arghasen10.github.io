@@ -7,7 +7,11 @@ permalink: /publication/pep-1
 date: 2023-02-14
 venue: 'IEEE Transactions on Network and Service Management (TNSM)'
 ranking: "Q1"
+venue_short: 'IEEE TNSM 2023'
+authors: 'Basabdatta Palit, <b>Argha Sen</b>, Abhijit Mondal, Ayan Zunaid, Jay Jayatheerthan, Sandip Chakraborty'
+pdf: '/files/tnsm1.pdf'
+thumbnail: '/images/publications/pub-1.jpg'
 ---
 
-Authors: Basabdatta Palit, <b>Argha Sen</b>, Abhijit Mondal, Ayan Zunaid, Jay Jayatheerthan, Sandip Chakraborty<br>
-[Download paper here](/files/tnsm1.pdf)
+Authors: {{ page.authors }}<br>
+[Download paper here]({{ page.pdf }})

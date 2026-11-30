@@ -1,0 +1,47 @@
+{% comment %}
+  BibTeX for one publication. A `bibtex:` block in the front matter wins;
+  otherwise the entry is assembled only from fields already in the record
+  (title, authors, venue, year, DOI, patent number) - nothing is looked up.
+{% endcomment %}
+{%- assign p = include.post -%}
+{%- if p.bibtex -%}
+{{ p.bibtex | strip | escape }}
+{%- else -%}
+  {%- assign year = p.date | date: "%Y" -%}
+  {%- assign names = p.authors | strip_html | remove: "*" | split: "," -%}
+  {%- capture author_str -%}{%- for n in names -%}{{ n | strip }}{%- unless forloop.last %} and {% endunless -%}{%- endfor -%}{%- endcapture -%}
+  {%- assign first_last = names.first | strip | split: " " | last | downcase -%}
+  {%- assign first_word = "" -%}
+  {%- assign title_words = p.title | downcase | remove: ":" | remove: "," | remove: "’" | remove: "'" | split: " " -%}
+  {%- for w in title_words -%}{%- if w.size > 2 and w != "the" and w != "and" -%}{%- assign first_word = w -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- capture year_suffix -%}, {{ year }}{%- endcapture -%}
+  {%- comment -%} Ruby gsub reads "\&" as "whole match", so the backslash must be doubled {%- endcomment -%}
+  {%- capture tex_amp -%}\\&{%- endcapture -%}
+  {%- assign venue = p.venue | strip | remove: year_suffix | replace: "&", tex_amp -%}
+  {%- assign title = p.title | replace: "&", tex_amp -%}
+  {%- case p.category -%}
+    {%- when 'manuscripts' -%}{%- assign entry = 'article' -%}{%- assign venue_field = 'journal' -%}
+    {%- when 'patents' -%}{%- assign entry = 'misc' -%}{%- assign venue_field = 'howpublished' -%}
+    {%- else -%}{%- assign entry = 'inproceedings' -%}{%- assign venue_field = 'booktitle' -%}
+  {%- endcase -%}
+  {%- if p.category == 'patents' and p.patent_no -%}
+    {%- capture venue -%}{{ venue }}, No. {{ p.patent_no }}{%- endcapture -%}
+  {%- endif -%}
+{%- capture bib -%}
+@{{ entry }}{ {{- first_last }}{{ year }}{{ first_word -}},
+  title = { {{- title -}} },
+  author = { {{- author_str -}} },
+  {{ venue_field }} = { {{- venue -}} },
+  year = { {{- year -}} }
+{%- if p.doi -%},
+  doi = { {{- p.doi -}} }
+{%- endif -%}
+{%- if p.type == 'accepted' -%},
+  note = {Accepted}
+{%- elsif p.type == 'filed' -%},
+  note = {Patent filed}
+{%- endif %}
+}
+{%- endcapture -%}
+{{ bib | escape }}
+{%- endif -%}

@@ -1,0 +1,290 @@
+/* ==========================================================================
+   PUBLICATIONS (year-wise list on /publications/)
+   Every selector is scoped under .pubs so no other page is affected.
+   ========================================================================== */
+
+$pub-kind-colors: (
+  manuscripts: #2b6a86,
+  conferences: #5a4a8c,
+  posters:     #3f7339,
+  patents:     #8a5426,
+  books:       $dark-gray
+);
+$pub-thumb-width: 200px;
+$pub-thumb-width-small: 104px;
+
+.pubs {
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+.pubs__intro {
+  margin: 0 0 0.6em;
+  font-size: $type-size-5;
+  color: $text-color;
+
+  a { text-decoration: underline; }
+}
+
+.pubs__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.4em 0 0.8em;
+
+  &[hidden] { display: none; }
+}
+
+.pubs__filter {
+  padding: 0.25em 0.75em;
+  font: inherit;
+  font-size: $type-size-6;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $dark-gray;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+  &:hover { border-color: $light-gray; }
+  &:focus-visible { outline: 2px solid $link-color; outline-offset: 2px; }
+  &[hidden] { display: none; }
+
+  &[aria-pressed="true"] {
+    color: #fff;
+    background: $darker-gray;
+    border-color: $darker-gray;
+  }
+}
+
+.pubs__count {
+  margin-left: 0.25em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.pubs__year[hidden],
+.pub[hidden],
+.pubs__years a[hidden] { display: none; }
+
+.pubs__years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1em;
+  margin-bottom: 0.5em;
+  font-size: $type-size-6;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  a { color: $gray; }
+  a:hover { color: $link-color-hover; }
+}
+
+.pubs__year { scroll-margin-top: 4.5em; }
+
+.pubs__year-title {
+  margin: 1.6em 0 0;
+  padding-bottom: 0.3em;
+  font-size: $type-size-4;
+  border-bottom: 1px solid $border-color;
+  scroll-margin-top: 4.5em;
+}
+
+/* --- One publication ---------------------------------------------------- */
+
+.pub {
+  display: grid;
+  grid-template-columns: $pub-thumb-width-small minmax(0, 1fr);
+  gap: 0.9em;
+  align-items: start;
+  padding: 1.25em 0;
+  border-bottom: 1px solid $border-color;
+  scroll-margin-top: 4.5em;
+
+  &:last-child { border-bottom: 0; }
+
+  @include breakpoint($small) {
+    grid-template-columns: $pub-thumb-width minmax(0, 1fr);
+    gap: 1.35em;
+  }
+}
+
+.pub__thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: 3px;
+  background: #fff;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .archive &:hover img { box-shadow: none; }   /* override theme's archive img glow */
+  &:hover { border-color: $light-gray; opacity: 0.88; text-decoration: none; }
+}
+
+.pub__thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0.5em;
+  font-size: $type-size-7;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: $gray;
+  background: $code-background-color;
+
+  @include breakpoint($small) { font-size: $type-size-6; }
+}
+
+.pub__body { min-width: 0; }
+
+.pub__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.5em;
+  margin-bottom: 0.35em;
+  font-size: $type-size-7;
+  line-height: 1.5;
+
+  .pub-rank { margin-left: 0; font-size: 1em; }
+}
+
+.pub__venue {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: $darker-gray;
+}
+
+.pub__kind {
+  padding: 0 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@each $kind, $color in $pub-kind-colors {
+  .pub__kind--#{$kind} { color: $color; }
+  .pub__thumb-placeholder--#{$kind} {
+    color: $color;
+    background: mix(#fff, $color, 93%);
+  }
+}
+
+.pub__id {
+  margin-left: auto;
+  color: $light-gray;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub__title {
+  margin: 0 0 0.3em;
+  font-size: $type-size-5;
+  line-height: 1.35;
+
+  a { color: $darker-gray; }
+  a:hover { color: $link-color-hover; }
+}
+
+.pub__authors,
+.pub__where {
+  margin: 0 0 0.2em;
+  font-size: $type-size-6;
+  line-height: 1.5;
+}
+
+.pub__authors {
+  color: $text-color;
+  b { color: $darker-gray; }
+}
+
+.pub__note { color: $gray; }
+
+.pub__where { color: $gray; }
+
+.pub__status { font-weight: 600; }
+.pub__status--accepted { color: map-get($pub-kind-colors, posters); }
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.1em;
+  margin: 0.45em 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: $type-size-6;
+
+  li { margin: 0; }
+
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    color: $link-color;
+  }
+
+  i { font-size: 0.95em; opacity: 0.85; }
+}
+
+.pub__bib-toggle,
+.pub__bib-copy {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid $link-color; outline-offset: 2px; }
+}
+
+.pub__bib-toggle[aria-expanded="true"] { color: $link-color-hover; }
+
+.pub__bib {
+  position: relative;
+  margin-top: 0.6em;
+
+  pre {
+    margin: 0;
+    padding: 0.8em 1em;
+    font-size: $type-size-7;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+    background: $code-background-color;
+    border: 1px solid $border-color;
+    border-radius: 3px;
+  }
+
+  code { background: none; padding: 0; font-size: 1em; }
+}
+
+.pub__bib-copy {
+  position: absolute;
+  top: 0.45em;
+  right: 0.6em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.1em 0.45em;
+  font-size: $type-size-7;
+  color: $gray;
+  background: $code-background-color;
+  border-radius: 3px;
+}

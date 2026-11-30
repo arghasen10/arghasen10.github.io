@@ -7,5 +7,8 @@ type: publications
 date: 2024-12-10
 venue: 'NeurIPS Datasets and Benchmarks Track'
 ranking: "CORE A*"
+venue_short: 'NeurIPS 2024 D&B'
+authors: 'Nuwan Bandara, Thivya Kandappu, <b>Argha Sen</b>, Ila Gokarn, Archan Misra'
+project: 'https://eye-tracking-for-physiological-sensing.github.io/eyegraph/'
 ---
-Authors: Nuwan Bandara, Thivya Kandappu, <b>Argha Sen</b>, Ila Gokarn, Archan Misra <br>
+Authors: {{ page.authors }} <br>

@@ -1,0 +1,93 @@
+{% comment %}
+  One row of the year-wise publication list (used by _pages/publications.html).
+  Front-matter fields read: title, venue, venue_short, date, type, category,
+  ranking, authors, author_note, patent_no, thumbnail, pdf, doi, code,
+  project, video, bibtex. Links appear only when their field is set.
+{% endcomment %}
+{% include base_path %}
+{% assign p = include.post %}
+{% assign year = p.date | date: "%Y" %}
+
+{%- comment -%} Stable identifier, numbered oldest-first within each category (J1, C3, ...), as on the previous page {%- endcomment -%}
+{% assign cat_posts = site.publications | where: "category", p.category %}
+{% for c in cat_posts %}{% if c.path == p.path %}{% assign pub_index = forloop.index %}{% endif %}{% endfor %}
+{% case p.category %}
+  {% when 'manuscripts' %}{% assign prefix = 'J' %}{% assign kind = 'Journal' %}
+  {% when 'conferences' %}{% assign prefix = 'C' %}{% assign kind = 'Conference' %}
+  {% when 'patents' %}{% assign prefix = 'P' %}{% assign kind = 'Patent' %}
+  {% when 'books' %}{% assign prefix = 'B' %}{% assign kind = 'Book' %}
+  {% when 'posters' %}{% assign prefix = 'M' %}
+    {%- comment -%} Finer label only when the title/venue already says so {%- endcomment -%}
+    {% capture tv %}{{ p.title }} {{ p.venue }}{% endcapture %}
+    {% if tv contains 'Demo' or tv contains 'DEMO' %}{% assign kind = 'Demo' %}
+    {% elsif tv contains 'Poster' %}{% assign kind = 'Poster' %}
+    {% elsif tv contains 'Work In Progress' %}{% assign kind = 'Work in Progress' %}
+    {% elsif tv contains 'Workshop' %}{% assign kind = 'Workshop' %}
+    {% else %}{% assign kind = 'Poster / Demo / Workshop' %}{% endif %}
+  {% else %}{% assign prefix = site.publication_category[p.category].prefix %}{% assign kind = site.publication_category[p.category].title %}
+{% endcase %}
+{%- comment -%} Optional `pub_kind:` in front matter overrides the derived label {%- endcomment -%}
+{% if p.pub_kind %}{% assign kind = p.pub_kind %}{% endif %}
+{%- comment -%} Filter-tab key (see the tabs in _pages/publications.html) {%- endcomment -%}
+{% case kind %}
+  {% when 'Journal' %}{% assign filter_key = 'journal' %}
+  {% when 'Conference' %}{% assign filter_key = 'conference' %}
+  {% when 'Poster' %}{% assign filter_key = 'poster' %}
+  {% when 'Demo' %}{% assign filter_key = 'demo' %}
+  {% when 'Workshop' or 'Work in Progress' %}{% assign filter_key = 'workshop' %}
+  {% when 'Patent' %}{% assign filter_key = 'patent' %}
+  {% else %}{% assign filter_key = 'other' %}
+{% endcase %}
+{% assign pub_id = prefix | append: pub_index %}
+{% assign detail_url = base_path | append: p.url %}
+{% assign anchor = p.path | split: "/" | last | remove: ".md" %}
+
+<article class="pub" id="{{ anchor }}" data-type="{{ filter_key }}" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <a class="pub__thumb" href="{{ detail_url }}" tabindex="-1" aria-hidden="true">
+    {% if p.thumbnail %}
+      <img src="{{ base_path }}{{ p.thumbnail }}" alt="" loading="lazy" width="480" height="360">
+    {% else %}
+      <span class="pub__thumb-placeholder pub__thumb-placeholder--{{ p.category }}">{{ p.venue_short | default: kind }}</span>
+    {% endif %}
+  </a>
+
+  <div class="pub__body">
+    <div class="pub__labels">
+      {% if p.venue_short %}<span class="pub__venue">{{ p.venue_short }}</span>{% endif %}
+      <span class="pub__kind pub__kind--{{ p.category }}">{{ kind }}</span>
+      {% if p.ranking %}<span class="pub-rank">{{ p.ranking }}</span>{% endif %}
+      <span class="pub__id" title="Publication identifier">[{{ pub_id }}]</span>
+    </div>
+
+    <h3 class="pub__title" itemprop="headline"><a href="{{ detail_url }}">{{ p.title }}</a></h3>
+
+    {% if p.authors %}
+      <p class="pub__authors" itemprop="author">{{ p.authors }}{% if p.author_note %} <span class="pub__note">({{ p.author_note }})</span>{% endif %}</p>
+    {% endif %}
+
+    <p class="pub__where">
+      {% case p.type %}
+        {% when 'publications' %}<span class="pub__status">Published in</span> <i>{{ p.venue | strip }}</i>, {{ year }}
+        {% when 'accepted' %}<span class="pub__status pub__status--accepted">Accepted in</span> <i>{{ p.venue | strip }}</i>
+        {% when 'submitted' %}<span class="pub__status">Submitted in</span> <i>{{ p.venue | strip }}</i>
+        {% when 'filed' %}<span class="pub__status">Patent filed</span>, <i>{{ p.venue | strip }}</i>{% if p.patent_no %}, No. {{ p.patent_no }}{% endif %}, {{ year }}
+        {% else %}<i>{{ p.venue | strip }}</i>, {{ year }}
+      {% endcase %}
+    </p>
+
+    <ul class="pub__links">
+      {% if p.pdf %}<li><a href="{% if p.pdf contains '://' %}{{ p.pdf }}{% else %}{{ base_path }}{{ p.pdf }}{% endif %}"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a></li>{% endif %}
+      {% if p.doi %}<li><a href="https://doi.org/{{ p.doi }}"><i class="ai ai-doi" aria-hidden="true"></i>DOI</a></li>{% endif %}
+      {% if p.project %}<li><a href="{{ p.project }}"><i class="fas fa-globe" aria-hidden="true"></i>Project</a></li>{% endif %}
+      {% if p.code %}<li><a href="{{ p.code }}"><i class="fab fa-github" aria-hidden="true"></i>Code</a></li>{% endif %}
+      {% if p.video %}<li><a href="{{ p.video }}"><i class="fab fa-youtube" aria-hidden="true"></i>Video</a></li>{% endif %}
+      <li><button type="button" class="pub__bib-toggle" aria-expanded="false" aria-controls="bib-{{ anchor }}"><i class="fas fa-quote-right" aria-hidden="true"></i>BibTeX</button></li>
+      <li><a href="{{ detail_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i>Details</a></li>
+    </ul>
+
+    <div class="pub__bib" id="bib-{{ anchor }}" hidden>
+      <button type="button" class="pub__bib-copy"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+      <pre><code>{% include publication-bibtex.html post=p %}</code></pre>
+    </div>
+  </div>
+</article>

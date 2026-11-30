@@ -7,10 +7,16 @@ type: publications
 date: 2024-05-13
 venue: 'ACM/IEEE International Conference on Information Processing in Sensor Networks (IPSN) '
 ranking: "CORE A*"
+venue_short: 'IPSN 2024'
+authors: '<b>Argha Sen</b>, Anirban Das, Swadhin Pradhan, Sandip Chakraborty'
+pdf: '/files/ipsn24_revision_final.pdf'
+code: 'https://github.com/arghasen10/mars'
+project: 'https://ubinet-iitkgp.github.io/ubinet/pages/MARS.html'
+thumbnail: '/images/publications/pub-12.jpg'
 ---
 
-Authors: <b>Argha Sen</b>, Anirban Das, Swadhin Pradhan, Sandip Chakraborty <br>
-[Download paper here](/files/ipsn24_revision_final.pdf)
+Authors: {{ page.authors }} <br>
+[Download paper here]({{ page.pdf }})
 
 ## Abstract
 
@@ -18,4 +24,4 @@ Developing robust wireless sensing mechanisms for continuously monitoring human 
 
 ## Source Code
 
-[Link to the Source Code](https://github.com/arghasen10/mars)
+[Link to the Source Code]({{ page.code }})

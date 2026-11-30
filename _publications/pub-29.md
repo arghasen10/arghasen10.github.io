@@ -7,5 +7,8 @@ type: filed
 date: 2024-02-02
 venue: 'Indian Patent Office'
 patent_no: 202431015618
+venue_short: 'Indian Patent 2024'
+thumbnail: '/images/publications/pub-29.jpg'
+authors: '<b>Argha Sen</b>, Anirban Das, Sandip Chakraborty'
 ---
-Authors: <b>Argha Sen</b>, Anirban Das, Sandip Chakraborty <br>
+Authors: {{ page.authors }} <br>

@@ -7,5 +7,8 @@ type: accepted
 date: 2026-01-01
 venue: 'Sensors (MDPI), 2026'
 ranking: "Q1"
+venue_short: 'MDPI Sensors 2026'
+thumbnail: '/images/publications/pub-32.jpg'
+authors: 'Kishor Arvind Mohandas Sivakumar, Laurent Segers, Bruno da Silva, <b>Argha Sen</b>, Sujay Narayana, R. R. Venkatesha Prasad'
 ---
-Authors: Kishor Arvind Mohandas Sivakumar, Laurent Segers, Bruno da Silva, <b>Argha Sen</b>, Sujay Narayana, R. R. Venkatesha Prasad <br>
+Authors: {{ page.authors }} <br>

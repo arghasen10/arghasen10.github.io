@@ -9,6 +9,7 @@
 locale                   : "en-US"
 title                    : "Portfolio"
 title_separator          : "-"
+masthead_title           : "Bio"   # label of the top-left menu link (home page)
 name                     : &name "Argha Sen"
 description              : &description "personal website"
 url                      : https://arghasen10.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"

@@ -7,7 +7,12 @@ type: publications
 date: 2020-01-05
 venue: 'ICDCN, International Workshop on Societal Computing for the Internet of Things & You (SoCIeTY)'
 # paperurl: 'http://arghasen10.github.io/files/percom_2023_final.pdf'
+venue_short: 'SoCIeTY @ ICDCN 2020'
+authors: 'Praveen Kumar Sharma, Suraj Gupta,  <b>Argha Sen</b>, Tanmoy De, Sujoy Saha'
+pdf: '/files/3369740.3372765.pdf'
+doi: '10.1145/3369740.3372765'
+thumbnail: '/images/publications/pub-8.jpg'
 ---
 
-Authors: Praveen Kumar Sharma, Suraj Gupta,  <b>Argha Sen</b>, Tanmoy De, Sujoy Saha<br>
-[Download paper here](/files/3369740.3372765.pdf)
+Authors: {{ page.authors }}<br>
+[Download paper here]({{ page.pdf }})

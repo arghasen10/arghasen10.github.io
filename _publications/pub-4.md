@@ -7,10 +7,15 @@ permalink: /publication/pep-4
 venue: 'International Conference on Embedded Wireless Systems and Networks (EWSN)'
 ranking: "CORE B"
 date: 2023-09-25
+venue_short: 'EWSN 2023'
+authors: '<b>Argha Sen</b>, Ayan Zunaid, Soumyajit Chatterjee, Basabdatta Palit, Sandip Chakraborty'
+pdf: '/files/arxiv_iwsn.pdf'
+code: 'https://github.com/arghasen10/fedput-implement'
+thumbnail: '/images/publications/pub-4.jpg'
 ---
 
-Authors: <b>Argha Sen</b>, Ayan Zunaid, Soumyajit Chatterjee, Basabdatta Palit, Sandip Chakraborty<br>
-[Download paper here](/files/arxiv_iwsn.pdf)
+Authors: {{ page.authors }}<br>
+[Download paper here]({{ page.pdf }})
 
 ### Abstract
 

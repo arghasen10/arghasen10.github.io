@@ -5,41 +5,105 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
+{% comment %}
+  Year-wise list, newest first. Each record lives in _publications/*.md and is
+  rendered by _includes/publication-entry.html; styles in _sass/_publications.scss.
+  Years before `split_year` are grouped under one "Earlier" heading.
+{% endcomment %}
+{% assign split_year = 2022 %}
+{% assign pubs = site.publications | reverse %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% assign cat_posts = site.publications | where: "category", category[0] %}
-    {% assign pub_num = cat_posts.size %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% case category[0] %}
-        {% when 'manuscripts' %}{% assign pub_prefix = 'J' %}
-        {% when 'conferences' %}{% assign pub_prefix = 'C' %}
-        {% when 'posters' %}{% assign pub_prefix = 'M' %}
-        {% when 'patents' %}{% assign pub_prefix = 'P' %}
-        {% when 'books' %}{% assign pub_prefix = 'B' %}
-        {% else %}{% assign pub_prefix = category[1].prefix %}
-      {% endcase %}
-      {% capture pub_label %}{{ pub_prefix }}{{ pub_num }}{% endcapture %}
-      {% include archive-single.html pub_label=pub_label %}
-      {% assign pub_num = pub_num | minus: 1 %}
-    {% endfor %}
+{% capture year_list %}{% for p in pubs %}{% assign y = p.date | date: "%Y" | plus: 0 %}{% if y < split_year %}Earlier{% else %}{{ y }}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% assign years = year_list | split: "," | uniq %}
+
+<div class="pubs">
+  <p class="pubs__intro">
+    {% if site.author.googlescholar %}You can also explore the complete list of my publications on my <a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar profile</a>.{% endif %}
+  </p>
+
+  <div class="pubs__filters" role="group" aria-label="Filter by publication type" hidden>
+    <button type="button" class="pubs__filter" data-filter="all" aria-pressed="true">All <span class="pubs__count"></span></button>
+    <button type="button" class="pubs__filter" data-filter="journal" aria-pressed="false">Journal <span class="pubs__count"></span></button>
+    <button type="button" class="pubs__filter" data-filter="conference" aria-pressed="false">Conference <span class="pubs__count"></span></button>
+    <button type="button" class="pubs__filter" data-filter="poster" aria-pressed="false">Posters <span class="pubs__count"></span></button>
+    <button type="button" class="pubs__filter" data-filter="demo" aria-pressed="false">Demos <span class="pubs__count"></span></button>
+    <button type="button" class="pubs__filter" data-filter="workshop" aria-pressed="false">Workshops <span class="pubs__count"></span></button>
+    <button type="button" class="pubs__filter" data-filter="patent" aria-pressed="false">Patents <span class="pubs__count"></span></button>
+  </div>
+
+  <nav class="pubs__years" aria-label="Jump to year">
+    {% for y in years %}<a href="#y-{{ y | downcase }}">{% if y == 'Earlier' %}Before {{ split_year }}{% else %}{{ y }}{% endif %}</a>{% endfor %}
+  </nav>
+
+  {% for y in years %}
+    <section class="pubs__year" aria-labelledby="y-{{ y | downcase }}">
+      <h2 class="pubs__year-title" id="y-{{ y | downcase }}">{% if y == 'Earlier' %}Before {{ split_year }}{% else %}{{ y }}{% endif %}</h2>
+      {% for p in pubs %}
+        {% assign py = p.date | date: "%Y" | plus: 0 %}
+        {% if py < split_year %}{% assign bucket = 'Earlier' %}{% else %}{% assign bucket = py | append: "" %}{% endif %}
+        {% if bucket == y %}{% include publication-entry.html post=p %}{% endif %}
+      {% endfor %}
+    </section>
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
+</div>
+
+<script>
+  (function () {
+    // Type filter tabs (shown only when JS runs; without JS every entry stays visible)
+    var bar = document.querySelector('.pubs__filters');
+    var pubs = [].slice.call(document.querySelectorAll('article.pub'));
+    var sections = [].slice.call(document.querySelectorAll('.pubs__year'));
+    var tabs = [].slice.call(bar.querySelectorAll('.pubs__filter'));
+    tabs.forEach(function (tab) {
+      var f = tab.getAttribute('data-filter');
+      var n = f === 'all' ? pubs.length : pubs.filter(function (p) { return p.getAttribute('data-type') === f; }).length;
+      tab.querySelector('.pubs__count').textContent = n;
+      if (!n) tab.hidden = true;
+    });
+    var apply = function (f) {
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === f)); });
+      pubs.forEach(function (p) { p.hidden = f !== 'all' && p.getAttribute('data-type') !== f; });
+      sections.forEach(function (s) {
+        var any = s.querySelector('article.pub:not([hidden])');
+        s.hidden = !any;
+        var link = document.querySelector('.pubs__years a[href="#' + s.querySelector('h2').id + '"]');
+        if (link) link.hidden = !any;
+      });
+    };
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { apply(tab.getAttribute('data-filter')); });
+    });
+    bar.hidden = false;
+
+    document.querySelectorAll('.pub__bib-toggle').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
+      });
+    });
+    document.querySelectorAll('.pub__bib-copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.parentNode.querySelector('code');
+        var label = btn.querySelector('span');
+        var done = function (msg) { label.textContent = msg; setTimeout(function () { label.textContent = 'Copy'; }, 1600); };
+        // Fallback: select the entry (so Ctrl/Cmd+C works even if copying is blocked) and try execCommand.
+        var selectAndCopy = function () {
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          done(ok ? 'Copied' : 'Selected');
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(code.textContent).then(function () { done('Copied'); }, selectAndCopy);
+        } else {
+          selectAndCopy();
+        }
+      });
+    });
+  })();
+</script>

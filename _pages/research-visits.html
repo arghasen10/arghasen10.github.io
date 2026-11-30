@@ -17,7 +17,7 @@ author_profile: true
   <article class="rv-card">
     <div class="rv-head">
       <h3 class="rv-title">{{ v.title }}
-        <span class="rv-tag rv-tag--{{ v.kind }}">{% if v.kind == "visit" %}Research Visit{% elsif v.kind == "internship" %}Internship{% elsif v.kind == "field" %}Field Study{% elsif v.kind == "outing" %}Lab Outing{% elsif v.kind == "milestone" %}Milestone{% else %}Conference{% endif %}</span>
+        <span class="rv-tag rv-tag--{{ v.kind }}">{% if v.kind == "visit" %}Research Visit{% elsif v.kind == "internship" %}Internship{% elsif v.kind == "field" %}Field Study{% elsif v.kind == "outing" %}Lab Outing{% elsif v.kind == "milestone" %}Milestone{% elsif v.kind == "postdoc" %}Institute Postdoctoral Fellow{% else %}Conference{% endif %}</span>
       </h3>
       <span class="rv-period">{{ v.period }}</span>
     </div>
@@ -58,6 +58,7 @@ author_profile: true
   .rv-tag--field { background: #efe6f5; color: #6b3d8a; }
   .rv-tag--outing { background: #e0f2f4; color: #1f6b73; }
   .rv-tag--milestone { background: #fbe4e4; color: #9a2f2f; }
+  .rv-tag--postdoc { background: #e8e6f6; color: #4a3d8a; }
   .rv-period { color: #7a8288; font-size: 0.85em; white-space: nowrap; }
   .rv-meta { margin: 0.3em 0 0.5em; color: #555; font-size: 0.85em; }
   .rv-sep { margin: 0 0.4em; }

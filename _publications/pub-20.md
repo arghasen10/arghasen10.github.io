@@ -6,5 +6,7 @@ category: conferences
 type: publications
 date: 2024-12-15
 venue: 'IEEE International Conference on Advanced Networks and Telecommunications Systems (IEEE ANTS)'
+venue_short: 'IEEE ANTS 2024'
+authors: '<b>Argha Sen</b>, Bhupendra Pal, Seemant Achari'
 ---
-Authors: <b>Argha Sen</b>, Bhupendra Pal, Seemant Achari <br>
+Authors: {{ page.authors }} <br>
