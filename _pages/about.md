@@ -47,7 +47,7 @@ Professional Service
 
 Achievements
 ======
-- Selected for the ERCIM "Alain Bensoussan" Fellowship Programme (Round 2, 2026-2027) among 286 Candidates.
+- Selected for the ERCIM "Alain Bensoussan" Fellowship Programme (Round 2, 2026-2027) among 289 Candidates.
 - Selected for the Google DeepMind APAC Research Symposium 2026 (Student Symposium).
 - Travel grants: COMSNETS 2025, ACM COMPASS 2024, ACM MobiSys 2024, IPSN 2024 (ACM IARCS), IEEE PerCom 2023 (COMSNETS LRN, ACM IARCS), IEEE INFOCOM 2021.
 - Best Project Award, ITR Chandipur, DRDO (2019): 3D tracking and geolocalization of targets using UAVs.
