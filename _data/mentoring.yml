@@ -1,0 +1,104 @@
+# One entry per student/group. Leave `topic` empty to show a dash.
+# Use `status: Ongoing` while there is no paper yet.
+- students:
+    - { name: "Dhara Shah", level: "Master" }
+  institute: "TU Delft"
+  topic:
+  status: "Ongoing"
+
+- students:
+    - { name: "Kishor Arvind Mohandas Sivakumar", level: "Master" }
+  institute: "TU Delft"
+  topic: "Calibration and drift detection for multi-modal sensor systems"
+  papers:
+    - title: "Data-Driven Calibration and Reference-Free Drift Detection for Multi-Modal Sensor Systems"
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13766432/
+      venue: "MDPI Sensors"
+      year: 2026
+
+- students:
+    - { name: "Tirthankar Halder", level: "Master", url: "https://tirthankarhalder.github.io/" }
+  institute: "IIT Kharagpur"
+  topic: "mmWave radar sensing for occupational safety and UAV-based indoor mapping"
+  papers:
+    - title: "RfSurfMap: mmWave-UAV Reconstruction of Room Geometry and Material-Aware Surface Perception"
+      venue: "ACM IMWUT"
+      year: 2026
+    - title: "MIRO: Multi-radar Identity and Ranging for Occupational Safety"
+      url: https://dl.acm.org/doi/10.1145/3774906.3802761
+      venue: "ACM/IEEE SenSys"
+      year: 2026
+
+- students:
+    - { name: "Rajib Sarkar", level: "Master" }
+  institute: "IIT Kharagpur"
+  topic: "In-car vehicle tracking and traffic monitoring using mmWave radar"
+  papers:
+    - title: "CarVision: Vehicle Ranging and Tracking Using mmWave Radar for Enhanced Driver Safety"
+      url: https://ieeexplore.ieee.org/document/11018724
+      venue: "IEEE PerCom"
+      year: 2025
+    - title: "mmTraffic: Live In-car Traffic Monitoring using mmWave Sensing"
+      url: https://ieeexplore.ieee.org/document/11038669
+      venue: "IEEE PerCom WiP"
+      year: 2025
+
+- students:
+    - { name: "Soham Chakraborty", level: "Master", url: "https://sohamc1.github.io/" }
+    - { name: "Soham Tripathy", level: "Bachelor" }
+  institute: "IIT Kharagpur"
+  topic: "Phase-based ego-velocity estimation using mmWave radar"
+  papers:
+    - title: "RadarTrack: Enhancing Ego-Vehicle Speed Estimation with Single-chip mmWave Radar"
+      url: /files/smartcomp25.pdf
+      venue: "IEEE SmartComp"
+      year: 2025
+    - title: "Dynamic Ego-Velocity Estimation Using Moving mmWave Radar: A Phase-Based Approach"
+      url: /files/mobisys_poster24.pdf
+      venue: "ACM MobiSys Posters"
+      year: 2024
+
+- students:
+    - { name: "Bhupendra Pal", level: "Master" }
+    - { name: "Seemant Achari", level: "Bachelor" }
+  institute: "IIT Kharagpur"
+  topic: "Energy-efficient base station switching off in next-generation cellular networks using ns-3"
+  papers:
+    - title: "SmartMME: Implementation of Base Station Switching Off Strategy in ns-3"
+      url: https://ieeexplore.ieee.org/document/10898561
+      venue: "IEEE ANTS"
+      year: 2024
+
+- students:
+    - { name: "Avijit Mandal", level: "Master" }
+    - { name: "Amrta Chaurasia", level: "Bachelor" }
+  institute: "IIT Kharagpur"
+  topic: "Pervasive human emotion sensing using COTS mmWave radar"
+  papers:
+    - title: "Capturing Human Emotion Pervasively using COTS mmWave Radar"
+      venue: "ACM COMPASS Posters"
+      year: 2024
+
+- students:
+    - { name: "Ayan Zunaid", level: "Bachelor" }
+  institute: "IIT Kharagpur"
+  topic: "Cellular throughput prediction and energy-efficient video streaming over 5G"
+  papers:
+    - title: "Revisiting Cellular Throughput Prediction: Learning in-situ for Multi-device and Multi-network Considerations for 5G"
+      url: /files/arxiv_iwsn.pdf
+      venue: "EWSN"
+      year: 2023
+    - title: "Improving UE Energy Efficiency through Network-aware Video Streaming over 5G"
+      url: /files/tnsm1.pdf
+      venue: "IEEE TNSM"
+      year: 2023
+
+- students:
+    - { name: "Sashank Bonda", level: "Bachelor" }
+  institute: "IIT Kharagpur"
+  topic: "Application-aware power state switching for 5G mmWave gNodeBs"
+  papers:
+    - title: "Implementation of mmWave-energy Module and Power Saving Schemes in ns-3"
+      url: /files/wns3_argha.pdf
+      venue: "WNS3"
+      year: 2022
