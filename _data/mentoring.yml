@@ -3,7 +3,7 @@
 - students:
     - { name: "Dhara Shah", level: "Master" }
   institute: "TU Delft"
-  topic:
+  topic: "Visual and haptic assistance for precise teleoperation: design and evaluation"
   status: "Ongoing"
 
 - students:
